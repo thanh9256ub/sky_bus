@@ -398,40 +398,38 @@ class _HomeScreenState extends State<HomeScreen>
 
   Future<void> rebuildVehicleMarkers() async {
     final List<Vehicle> vehicles = nearVehicles;
-    final Set<Marker> markers = {};
 
-    for (final Vehicle v in vehicles) {
-      final LatLng position = LatLng(v.y, v.x);
-
-      final BitmapDescriptor arrowIcon = await VehicleArrowCache.instance
-          .getIcon(getVehicleColor(v));
-      markers.add(
-        Marker(
-          markerId: MarkerId('vehicle_arrow_${v.plateNo}'),
-          position: position,
-          icon: arrowIcon,
-          anchor: kVehicleArrowAnchor,
-          rotation: v.direction.toDouble(),
-          flat: true,
-          consumeTapEvents: true,
-        ),
-      );
-
-      final CachedVehiclePlate plate = await VehiclePlateCache.instance.getIcon(
-        v.plateNo,
-      );
-      markers.add(
-        Marker(
-          markerId: MarkerId('vehicle_label_${v.plateNo}'),
-          position: position,
-          icon: plate.descriptor,
-          anchor: plate.anchor,
-          rotation: 0,
-          flat: true,
-          consumeTapEvents: true,
-        ),
-      );
-    }
+    // Lấy icon cho tất cả xe song song thay vì chờ lần lượt từng xe.
+    final List<List<Marker>> perVehicle = await Future.wait(
+      vehicles.map((Vehicle v) async {
+        final LatLng position = LatLng(v.y, v.x);
+        final (BitmapDescriptor arrowIcon, CachedVehiclePlate plate) = await (
+          VehicleArrowCache.instance.getIcon(getVehicleColor(v)),
+          VehiclePlateCache.instance.getIcon(v.plateNo),
+        ).wait;
+        return [
+          Marker(
+            markerId: MarkerId('vehicle_arrow_${v.plateNo}'),
+            position: position,
+            icon: arrowIcon,
+            anchor: kVehicleArrowAnchor,
+            rotation: v.direction.toDouble(),
+            flat: true,
+            consumeTapEvents: true,
+          ),
+          Marker(
+            markerId: MarkerId('vehicle_label_${v.plateNo}'),
+            position: position,
+            icon: plate.descriptor,
+            anchor: plate.anchor,
+            rotation: 0,
+            flat: true,
+            consumeTapEvents: true,
+          ),
+        ];
+      }),
+    );
+    final Set<Marker> markers = {for (final pair in perVehicle) ...pair};
 
     VehiclePlateCache.instance.evictExcept(vehicles.map((v) => v.plateNo));
 

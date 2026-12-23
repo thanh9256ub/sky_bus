@@ -26,17 +26,16 @@ class _TicketListScreenState extends State<TicketListScreen> {
     setState(() => isLoading = true);
     BusService service = BusService();
     final response = await service.listTickets();
+    if (!mounted) return; // màn hình đã đóng trong lúc chờ API
     setState(() => isLoading = false);
     if (response.errorMessage.isEmpty) {
       filteredTickets = response.tickets;
-      if (mounted) {
-        setState(() {
-          filteredTickets.sort(
-            (a, b) => (b.createDate!).compareTo(a.createDate!),
-          );
-          totalCount = filteredTickets.length;
-        });
-      }
+      setState(() {
+        filteredTickets.sort(
+          (a, b) => (b.createDate!).compareTo(a.createDate!),
+        );
+        totalCount = filteredTickets.length;
+      });
     } else {
       showToast(response.errorMessage, ToastificationType.error);
     }

@@ -5,6 +5,7 @@ import 'package:skysoft_bus/screens/roots/main_screen.dart';
 import 'package:skysoft_bus/utils/fields.dart';
 import 'package:toastification/toastification.dart';
 import '../../utils/global.dart';
+import '../../utils/http_service.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -23,6 +24,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     storage.delete(key: F_MAP_TYPE);
     storage.delete(key: F_ENABLE_TRAFFIC);
     loginResponse = LoginResponse("", "");
+    httpService.clearSession();
     if (mounted) {
       showToast("Đăng xuất thành công", ToastificationType.success);
       Navigator.pushReplacement(

@@ -30,15 +30,17 @@ class _BusLineListScreenState extends State<BusLineListScreen> {
     BusService service = BusService();
     final response = await service.updateStarMark(line.lineID, starMark);
     if (response.errorMessage.isEmpty) {
-      setState(() {
-        line.starMark = starMark;
-        filteredBusLines.sort((a, b) {
-          if (a.starMark != b.starMark) {
-            return a.starMark ? -1 : 1;
-          }
-          return a.description.compareTo(b.description);
+      line.starMark = starMark;
+      if (mounted) {
+        setState(() {
+          filteredBusLines.sort((a, b) {
+            if (a.starMark != b.starMark) {
+              return a.starMark ? -1 : 1;
+            }
+            return a.description.compareTo(b.description);
+          });
         });
-      });
+      }
     } else {
       showToast(response.errorMessage, ToastificationType.error);
     }

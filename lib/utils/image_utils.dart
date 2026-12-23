@@ -173,20 +173,21 @@ class VehicleArrowCache {
   VehicleArrowCache._();
   static final VehicleArrowCache instance = VehicleArrowCache._();
 
-  final Map<int, BitmapDescriptor> _cache = {};
+  // Lưu Future (không phải giá trị) để khi nhiều xe cùng màu được vẽ song song
+  // (Future.wait), chỉ một lần vẽ canvas chạy, các lời gọi còn lại dùng chung.
+  final Map<int, Future<BitmapDescriptor>> _cache = {};
 
-  Future<BitmapDescriptor> getIcon(Color vehicleColor) async {
+  Future<BitmapDescriptor> getIcon(Color vehicleColor) {
     final int key = vehicleColor.toARGB32();
-    final BitmapDescriptor? cached = _cache[key];
-    if (cached != null) return cached;
-
-    final Uint8List bytes = await _createVehicleArrowBitmap(vehicleColor);
-    final BitmapDescriptor descriptor = BitmapDescriptor.bytes(
-      bytes,
-      imagePixelRatio: kMarkerScale,
-    );
-    _cache[key] = descriptor;
-    return descriptor;
+    return _cache.putIfAbsent(key, () async {
+      try {
+        final Uint8List bytes = await _createVehicleArrowBitmap(vehicleColor);
+        return BitmapDescriptor.bytes(bytes, imagePixelRatio: kMarkerScale);
+      } catch (_) {
+        _cache.remove(key); // không giữ lại lỗi trong cache, lần sau vẽ lại
+        rethrow;
+      }
+    });
   }
 
   void clear() => _cache.clear();
@@ -198,29 +199,29 @@ class VehiclePlateCache {
   VehiclePlateCache._();
   static final VehiclePlateCache instance = VehiclePlateCache._();
 
-  final Map<String, CachedVehiclePlate> _cache = {};
+  // Lưu Future để các lời gọi song song cho cùng biển số dùng chung một lần vẽ.
+  final Map<String, Future<CachedVehiclePlate>> _cache = {};
 
   Future<CachedVehiclePlate> getIcon(
     String plateNo, {
     Color textColor = Colors.black,
-  }) async {
-    final CachedVehiclePlate? cached = _cache[plateNo];
-    if (cached != null) return cached;
-
-    final _PlateBitmap plate = await _createVehiclePlateBitmap(
-      plateNo,
-      textColor: textColor,
-    );
-    final BitmapDescriptor descriptor = BitmapDescriptor.bytes(
-      plate.bytes,
-      imagePixelRatio: kMarkerScale,
-    );
-    final CachedVehiclePlate result = CachedVehiclePlate(
-      descriptor,
-      plate.anchor,
-    );
-    _cache[plateNo] = result;
-    return result;
+  }) {
+    return _cache.putIfAbsent(plateNo, () async {
+      try {
+        final _PlateBitmap plate = await _createVehiclePlateBitmap(
+          plateNo,
+          textColor: textColor,
+        );
+        final BitmapDescriptor descriptor = BitmapDescriptor.bytes(
+          plate.bytes,
+          imagePixelRatio: kMarkerScale,
+        );
+        return CachedVehiclePlate(descriptor, plate.anchor);
+      } catch (_) {
+        _cache.remove(plateNo); // không giữ lại lỗi trong cache, lần sau vẽ lại
+        rethrow;
+      }
+    });
   }
 
   /// Gọi khi danh sách xe "gần" thay đổi hẳn để tránh cache phình to vô hạn

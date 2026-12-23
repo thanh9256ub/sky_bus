@@ -44,6 +44,13 @@ class HttpService {
     }
   }
 
+  /// Xóa cookie phiên đang giữ, dùng khi đăng xuất để các request sau
+  /// không còn mang phiên của tài khoản cũ lên server.
+  void clearSession() {
+    cookies.clear();
+    headers.remove('cookie');
+  }
+
   String _generateCookieHeader() {
     String cookie = "";
 

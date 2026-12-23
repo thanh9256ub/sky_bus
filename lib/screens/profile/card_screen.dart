@@ -68,7 +68,8 @@ class _CardScreenState extends State<CardScreen> {
   }
 
   void getCard(String cardID) async {
-    if (isRequesting) {
+    // getCard còn được gọi từ bộ lắng nghe NFC, có thể chạy khi màn hình đã đóng
+    if (isRequesting || !mounted) {
       return;
     }
     setState(() {
@@ -76,6 +77,7 @@ class _CardScreenState extends State<CardScreen> {
     });
     BusService service = BusService();
     final response = await service.getCard(cardID);
+    if (!mounted) return; // màn hình đã đóng trong lúc chờ API
     setState(() {
       isRequesting = false;
     });

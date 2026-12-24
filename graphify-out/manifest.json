@@ -168,22 +168,22 @@
     "semantic_hash": "81e9ab677c9692aaadc414e09ac02c65"
   },
   "lib/screens/profile/setting_screen.dart": {
-    "mtime": 1798019270.4398284,
-    "seen": 1798019328.0179615,
-    "ast_hash": "64f6b5a579a3cc3ea13a45f4f1c6be2f",
+    "mtime": 1798103672.3171628,
+    "seen": 1798103719.2808094,
+    "ast_hash": "c5e0ca60f76b0bc7134c01aaae183311",
     "semantic_hash": ""
   },
   "lib/screens/roots/confirm_phone_login.dart": {
-    "mtime": 1794990798.971629,
-    "seen": 1798017366.102492,
-    "ast_hash": "ce4135bf0d7a773f5b24475776eecf31",
-    "semantic_hash": "ce4135bf0d7a773f5b24475776eecf31"
+    "mtime": 1798103672.3151567,
+    "seen": 1798103719.2808094,
+    "ast_hash": "09a1f1bfb130873774a20d7420259da7",
+    "semantic_hash": ""
   },
   "lib/screens/roots/login_screen.dart": {
-    "mtime": 1794468482.7634103,
-    "seen": 1798017366.102492,
-    "ast_hash": "f0207bdb41b8f3b90ad57c0cdf4bcb3c",
-    "semantic_hash": "f0207bdb41b8f3b90ad57c0cdf4bcb3c"
+    "mtime": 1798103672.3161633,
+    "seen": 1798103719.2808094,
+    "ast_hash": "f0a755b3a5a4523aca77356ba84332f8",
+    "semantic_hash": ""
   },
   "lib/screens/roots/main_screen.dart": {
     "mtime": 1794468482.7634103,
@@ -228,10 +228,10 @@
     "semantic_hash": "5a07e113b153a3ebd3627ab804dba8c6"
   },
   "lib/screens/widgets/ticket_buy_dialog.dart": {
-    "mtime": 1794562026.17308,
-    "seen": 1798017366.102492,
-    "ast_hash": "c7a1e8b18ca5907d67bfa77221f2fa95",
-    "semantic_hash": "c7a1e8b18ca5907d67bfa77221f2fa95"
+    "mtime": 1798103672.3171628,
+    "seen": 1798103719.2808094,
+    "ast_hash": "7384bbf68941c696b406af7e2382a487",
+    "semantic_hash": ""
   },
   "lib/screens/widgets/ticket_divider.dart": {
     "mtime": 1794468482.767068,

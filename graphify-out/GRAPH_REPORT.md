@@ -1,7 +1,7 @@
-# Graph Report - skysoft_bus  (2026-12-23)
+# Graph Report - skysoft_bus  (2026-12-24)
 
 ## Corpus Check
-- 56 files · ~24,142 words
+- 56 files · ~24,171 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 35 file(s) not represented in the graph (top: .xml 7, (none) 5, .plist 5)
 - WARNING: 35 of 120 files seen (29%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -12,7 +12,7 @@
 - Token cost: 93,660 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3669292c`
+- Built from commit: `c39180a0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -73,9 +73,9 @@
 5. `MainActivity` - 5 edges
 6. `AppDelegate` - 5 edges
 7. `BusLine` - 4 edges
-8. `BusLineListScreen` - 3 edges
-9. `_BusLineListScreenState` - 3 edges
-10. `RunnerTests` - 3 edges
+8. `SettingsScreen` - 3 edges
+9. `_SettingsScreenState` - 3 edges
+10. `ConfirmPhoneLogin` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Skysoft Diamond Icon (32x32)` --semantically_similar_to--> `Skysoft Technologies Company Logo (h80)`  [INFERRED] [semantically similar]
@@ -274,7 +274,7 @@ Cohesion: 0.67
 Nodes (3): Flutter online documentation (docs.flutter.dev), Getting Started, skysoft_bus Flutter project
 
 ## Knowledge Gaps
-- **1088 isolated node(s):** `busLines`, `selectedBusLine`, `searchController`, `filteredBusLines`, `createState` (+1083 more)
+- **1088 isolated node(s):** `notificationsEnabled`, `darkModeEnabled`, `createState`, `logout`, `build` (+1083 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1227 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -282,16 +282,16 @@ Nodes (3): Flutter online documentation (docs.flutter.dev), Getting Started, sky
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `BusLine` connect `Bus Line List Screen` to `Bus Line & Card Models`, `Home Map Screen`, `Ticket Purchase Dialog`?**
-  _High betweenness centrality (0.002) - this node is a cross-community bridge._
-- **What connects `busLines`, `selectedBusLine`, `searchController` to the rest of the system?**
+  _High betweenness centrality (0.003) - this node is a cross-community bridge._
+- **What connects `notificationsEnabled`, `darkModeEnabled`, `createState` to the rest of the system?**
   _1088 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `API Field Name Constants` be split into smaller, more focused modules?**
   _Cohesion score 0.007017543859649123 - nodes in this community are weakly interconnected._
-- **Why does `_HomeScreenState` connect `_HomeScreenState` to `Home Map Screen`, `Stateful Screen Widgets`?**
+- **Why does `Ticket` connect `Ticket Detail & Payment` to `Ticket Data Model`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Should `Permission & Feature Constants` be split into smaller, more focused modules?**
   _Cohesion score 0.00966183574879227 - nodes in this community are weakly interconnected._
-- **Why does `Ticket` connect `Ticket Detail & Payment` to `Ticket Data Model`?**
-  _High betweenness centrality (0.002) - this node is a cross-community bridge._
+- **Why does `_HomeScreenState` connect `_HomeScreenState` to `Home Map Screen`, `Stateful Screen Widgets`?**
+  _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **Should `Map Marker Image Rendering` be split into smaller, more focused modules?**
   _Cohesion score 0.02197802197802198 - nodes in this community are weakly interconnected._

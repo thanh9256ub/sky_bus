@@ -115,9 +115,13 @@ class _TicketBuyDialogState extends State<TicketBuyDialog> {
                                   size: 20,
                                 ),
                                 SizedBox(width: 8),
-                                Text(
-                                  widget.fromPlace.description,
-                                  style: TextStyle(fontWeight: FontWeight.w600),
+                                Expanded(
+                                  child: Text(
+                                    widget.fromPlace.description,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
                                 ),
                               ],
                             ),
@@ -133,9 +137,13 @@ class _TicketBuyDialogState extends State<TicketBuyDialog> {
                                   size: 20,
                                 ),
                                 SizedBox(width: 8),
-                                Text(
-                                  widget.toPlace.description,
-                                  style: TextStyle(fontWeight: FontWeight.w600),
+                                Expanded(
+                                  child: Text(
+                                    widget.toPlace.description,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
                                 ),
                               ],
                             ),
@@ -165,12 +173,14 @@ class _TicketBuyDialogState extends State<TicketBuyDialog> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            "Số lượng vé muốn đặt",
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black87,
+                          const Expanded(
+                            child: Text(
+                              "Số lượng vé muốn đặt",
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.black87,
+                              ),
                             ),
                           ),
                           updateQty(),

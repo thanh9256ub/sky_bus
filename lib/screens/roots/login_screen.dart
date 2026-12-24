@@ -31,6 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
       timeout: Duration(seconds: 60),
       verificationCompleted: (phoneAuthCredential) {},
       verificationFailed: (error) {
+        if (mounted) setState(() => isLoading = false);
         showToast(
           error.code == 'too-many-requests'
               ? 'Tạm thời bị chặn do gửi quá nhiều yêu cầu. Vui lòng thử lại sau.'
@@ -72,8 +73,8 @@ class _LoginScreenState extends State<LoginScreen> {
     } else {
       final response = await service.reactivePassenger(
         signUpRequest.mobileNo,
-        signUpRequest.appOS,
         signUpRequest.deviceID,
+        signUpRequest.appOS,
         signUpRequest.language,
       );
       if (response.errorMessage.isEmpty) {
@@ -91,9 +92,10 @@ class _LoginScreenState extends State<LoginScreen> {
       loginResponse = value;
 
       if (mounted) {
-        Navigator.pushReplacement(
+        Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (context) => const MainScreen()),
+          (route) => false,
         );
       }
     } else {

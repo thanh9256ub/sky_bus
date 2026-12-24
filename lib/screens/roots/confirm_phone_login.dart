@@ -85,9 +85,10 @@ class _ConfirmPhoneLoginState extends State<ConfirmPhoneLogin> {
       if (mounted) {
         setState(() => isLoading = false);
         showToast("Đăng nhập thành công", ToastificationType.success);
-        Navigator.pushReplacement(
+        Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (context) => const MainScreen()),
+          (route) => false,
         );
       }
     } else {

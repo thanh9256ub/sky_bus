@@ -27,9 +27,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     httpService.clearSession();
     if (mounted) {
       showToast("Đăng xuất thành công", ToastificationType.success);
-      Navigator.pushReplacement(
+      Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => const MainScreen()),
+        (route) => false,
       );
     }
   }

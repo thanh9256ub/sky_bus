@@ -20,7 +20,9 @@ const double kMarkerIconBox = 80.0;
 
 /// Tỉ lệ vẽ, phải khớp với imagePixelRatio khi tạo BitmapDescriptor.bytes.
 const double kMarkerScale = 2.0;
-const double kPlaceMarkerScale = 1.0;
+
+/// Tỉ lệ vẽ marker điểm dừng; cao hơn để nét trên màn hình mật độ 3x.
+const double kPlaceMarkerScale = 3.0;
 const double _kVehicleArrowBox = 110.0;
 
 /// Điểm neo của icon mũi tên: luôn là tâm hộp vuông, xoay quanh chính nó.
@@ -263,16 +265,11 @@ class PlaceIconCache {
     final CachedPlaceIcon? cached = _cache[key];
     if (cached != null) return cached;
 
-    final CachedPlaceIcon result = showLabel
-        ? await _createPlaceMarkerWithLabel(
-            lineColor: lineColor,
-            selected: selected,
-            description: description,
-          )
-        : await _createPlaceMarkerIconOnly(
-            lineColor: lineColor,
-            selected: selected,
-          );
+    final CachedPlaceIcon result = await _createPlaceMarker(
+      lineColor: lineColor,
+      selected: selected,
+      label: showLabel ? description : null,
+    );
 
     _cache[key] = result;
     return result;
@@ -287,157 +284,120 @@ class CachedPlaceIcon {
   CachedPlaceIcon(this.descriptor, this.anchor);
 }
 
-const double _kPlaceIconSize = 28.0;
+/// Bán kính (dp) của vòng tròn điểm dừng, tính cả viền trắng.
+const double _kPlaceRadius = 11.0;
+const double _kPlaceSelectedRadius = 15.0;
 
-/// Vẽ vòng tròn màu tuyến + icon xe buýt, không có chữ. Dùng khi zoom xa
-/// hoặc khi nhãn bị đè bởi điểm khác gần đó.
-Future<CachedPlaceIcon> _createPlaceMarkerIconOnly({
+/// Phần trống (dp) quanh vòng tròn để bóng đổ và quầng sáng không bị cắt.
+const double _kPlaceMargin = 5.0;
+
+/// Vẽ marker điểm dừng: hình tròn màu tuyến, viền trắng, bóng nhẹ và icon xe
+/// buýt. Điểm đang chọn to hơn và có quầng màu tuyến. Nếu có [label] thì tên
+/// điểm nằm phía trên vòng tròn.
+Future<CachedPlaceIcon> _createPlaceMarker({
   required Color lineColor,
   required bool selected,
+  String? label,
 }) async {
-  final double size = _kPlaceIconSize * kMarkerScale;
-  final double padding = 3.0 * kMarkerScale;
-  final double radius = size / 2;
+  const double labelGap = 1.0;
+  final double radius = selected ? _kPlaceSelectedRadius : _kPlaceRadius;
+  final double iconBox = (radius + _kPlaceMargin) * 2;
+
+  final bool hasLabel = label != null && label.isNotEmpty;
+  // Vẽ chữ hai lớp (viền trắng rồi tới chữ) để dễ đọc trên mọi nền bản đồ.
+  final TextPainter? outline = hasLabel
+      ? _placeLabelPainter(label, selected: selected, outline: true)
+      : null;
+  final TextPainter? text = hasLabel
+      ? _placeLabelPainter(label, selected: selected, outline: false)
+      : null;
+
+  final double labelHeight = text == null ? 0 : text.height + labelGap;
+  final double labelWidth = text == null ? 0 : text.width + 6;
+  final int pixelWidth =
+      ((labelWidth > iconBox ? labelWidth : iconBox) * kPlaceMarkerScale)
+          .ceil();
+  final int pixelHeight = ((labelHeight + iconBox) * kPlaceMarkerScale).ceil();
+  final double width = pixelWidth / kPlaceMarkerScale;
+  final double height = pixelHeight / kPlaceMarkerScale;
+  final Offset center = Offset(width / 2, labelHeight + iconBox / 2);
 
   final ui.PictureRecorder recorder = ui.PictureRecorder();
-  final Canvas canvas = Canvas(recorder);
-  final Offset center = Offset(radius, radius);
+  final Canvas canvas = Canvas(recorder)..scale(kPlaceMarkerScale);
 
-  final Paint fillPaint = Paint()
-    ..color = selected ? lineColor : Colors.white
-    ..style = PaintingStyle.fill;
-  final Paint borderPaint = Paint()
-    ..color = lineColor
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 1.2 * kMarkerScale;
-
-  canvas.drawCircle(center, radius - padding / 2, fillPaint);
-  canvas.drawCircle(center, radius - padding / 2, borderPaint);
+  if (selected) {
+    canvas.drawCircle(
+      center,
+      radius + 4,
+      Paint()..color = lineColor.withValues(alpha: 0.28),
+    );
+  }
+  canvas.drawCircle(
+    center + const Offset(0, 1),
+    radius,
+    Paint()
+      ..color = Colors.black.withValues(alpha: 0.35)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5),
+  );
+  canvas.drawCircle(center, radius, Paint()..color = Colors.white);
+  canvas.drawCircle(center, radius - 2, Paint()..color = lineColor);
   _paintIcon(
     canvas,
     Icons.directions_bus,
-    _kPlaceIconSize * 0.64 * kMarkerScale,
-    selected ? Colors.white : lineColor,
+    radius * 1.15,
+    // Tuyến có màu quá sáng thì dùng icon tối để vẫn nhìn rõ.
+    lineColor.computeLuminance() > 0.6 ? Colors.black87 : Colors.white,
     center,
   );
 
+  if (outline != null && text != null) {
+    final Offset labelOffset = Offset((width - text.width) / 2, 0);
+    outline.paint(canvas, labelOffset);
+    text.paint(canvas, labelOffset);
+  }
+
   final Uint8List bytes = await _finishRecording(
     recorder,
-    size.toInt(),
-    size.toInt(),
+    pixelWidth,
+    pixelHeight,
   );
   final BitmapDescriptor descriptor = BitmapDescriptor.bytes(
     bytes,
-    imagePixelRatio: kMarkerScale,
-    width: _kPlaceIconSize,
-    height: _kPlaceIconSize,
+    imagePixelRatio: kPlaceMarkerScale,
+    width: width,
+    height: height,
   );
-  return CachedPlaceIcon(descriptor, const Offset(0.5, 0.5));
+  return CachedPlaceIcon(descriptor, Offset(0.5, center.dy / height));
 }
 
-Future<CachedPlaceIcon> _createPlaceMarkerWithLabel({
-  required Color lineColor,
+TextPainter _placeLabelPainter(
+  String label, {
   required bool selected,
-  required String description,
-}) async {
-  final double iconSize = 28.0 * kMarkerScale;
-  final double fontSize = 14.0 * kMarkerScale;
-  final double maxLabelWidth = 140.0 * kMarkerScale;
-  final double labelGap = 3.0 * kMarkerScale;
-
-  final TextSpan span = TextSpan(
-    text: description,
-    style: TextStyle(
-      fontSize: fontSize,
-      fontWeight: FontWeight.w400,
-      color: Colors.black87,
-      shadows: [
-        Shadow(
-          offset: Offset(-kMarkerScale, -kMarkerScale),
-          color: Colors.white,
-        ),
-        Shadow(
-          offset: Offset(kMarkerScale, -kMarkerScale),
-          color: Colors.white,
-        ),
-        Shadow(offset: Offset(kMarkerScale, kMarkerScale), color: Colors.white),
-        Shadow(
-          offset: Offset(-kMarkerScale, kMarkerScale),
-          color: Colors.white,
-        ),
-      ],
+  required bool outline,
+}) {
+  const Color textColor = Color(0xFF3C4043);
+  return TextPainter(
+    text: TextSpan(
+      text: label,
+      style: TextStyle(
+        fontSize: selected ? 13 : 11.5,
+        height: 1.15,
+        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+        color: outline ? null : textColor,
+        foreground: outline
+            ? (Paint()
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = 3
+                ..strokeJoin = StrokeJoin.round
+                ..color = Colors.white)
+            : null,
+      ),
     ),
-  );
-
-  final TextPainter tp = TextPainter(
-    text: span,
     textAlign: TextAlign.center,
     textDirection: ui.TextDirection.ltr,
     maxLines: 2,
     ellipsis: '…',
-  );
-  tp.layout(maxWidth: maxLabelWidth);
-
-  final double canvasWidth =
-      (tp.width > iconSize ? tp.width : iconSize) + 8 * kMarkerScale;
-  final double canvasHeight =
-      tp.height + labelGap + iconSize + 4 * kMarkerScale;
-
-  final ui.PictureRecorder recorder = ui.PictureRecorder();
-  final Canvas canvas = Canvas(recorder);
-
-  tp.paint(canvas, Offset((canvasWidth - tp.width) / 2, 0));
-
-  final double iconRadius = iconSize / 2;
-  final double iconCenterY = tp.height + labelGap + iconRadius;
-  final Offset iconCenter = Offset(canvasWidth / 2, iconCenterY);
-
-  final Paint fillPaint = Paint()
-    ..color = selected ? lineColor : Colors.white
-    ..style = PaintingStyle.fill;
-
-  final double borderWidth = 0.7 * kMarkerScale;
-  final double circleRadius = 12.5 * kMarkerScale;
-
-  final Paint borderPaint = Paint()
-    ..color = lineColor
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = borderWidth;
-
-  canvas.drawShadow(
-    Path()..addOval(Rect.fromCircle(center: iconCenter, radius: circleRadius)),
-    Colors.black,
-    0.8,
-    false,
-  );
-
-  canvas.drawCircle(iconCenter, circleRadius, fillPaint);
-  canvas.drawCircle(iconCenter, circleRadius, borderPaint);
-
-  _paintIcon(
-    canvas,
-    Icons.directions_bus,
-    18 * kMarkerScale,
-    selected ? Colors.white : lineColor,
-    iconCenter,
-  );
-
-  final Uint8List bytes = await _finishRecording(
-    recorder,
-    canvasWidth.ceil(),
-    canvasHeight.ceil(),
-  );
-
-  final BitmapDescriptor descriptor = BitmapDescriptor.bytes(
-    bytes,
-    imagePixelRatio: kMarkerScale,
-    width: canvasWidth.ceil() / kMarkerScale,
-    height: canvasHeight.ceil() / kMarkerScale,
-  );
-
-  final Offset anchor = Offset(0.5, iconCenterY / canvasHeight);
-
-  return CachedPlaceIcon(descriptor, anchor);
+  )..layout(maxWidth: 120);
 }
 
 Future<Uint8List> createCustomMarkerBitmap(

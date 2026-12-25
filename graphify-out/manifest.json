@@ -1,7 +1,7 @@
 {
   ".claude/settings.json": {
-    "mtime": 1798017163.2363229,
-    "seen": 1798017366.102492,
+    "mtime": 1798104641.6151862,
+    "seen": 1798169766.4731252,
     "ast_hash": "be3180a5fb23eeafcfabce2d0053c4a2",
     "semantic_hash": "be3180a5fb23eeafcfabce2d0053c4a2"
   },
@@ -12,8 +12,8 @@
     "semantic_hash": "648d5e9bd4e48aea2d164c2ff15e60ad"
   },
   "android/app/build.gradle.kts": {
-    "mtime": 1795138772.575176,
-    "seen": 1798017366.102492,
+    "mtime": 1798104641.633263,
+    "seen": 1798169766.4731252,
     "ast_hash": "cea080a53d8a5d080d231f518d11dbe7",
     "semantic_hash": "cea080a53d8a5d080d231f518d11dbe7"
   },
@@ -36,8 +36,8 @@
     "semantic_hash": "803fe22651fbe96ed401eb0b66a492d1"
   },
   "android/settings.gradle.kts": {
-    "mtime": 1795138559.854644,
-    "seen": 1798017366.102492,
+    "mtime": 1798104641.6563137,
+    "seen": 1798169766.4731252,
     "ast_hash": "45ba0e100861a2655a2a6cfb9deff665",
     "semantic_hash": "45ba0e100861a2655a2a6cfb9deff665"
   },
@@ -126,14 +126,14 @@
     "semantic_hash": "d2ae84cf48ba22a5a8c694c16eb3b36d"
   },
   "lib/screens/home/busline_list_screen.dart": {
-    "mtime": 1798019922.8817503,
-    "seen": 1798020047.650972,
+    "mtime": 1798104641.7661304,
+    "seen": 1798169766.4731252,
     "ast_hash": "a7ecd8c30af50f5f3776a6649f064d3b",
     "semantic_hash": ""
   },
   "lib/screens/home/home_screen.dart": {
-    "mtime": 1798019287.7373166,
-    "seen": 1798019328.0179615,
+    "mtime": 1798104641.7671373,
+    "seen": 1798169766.4731252,
     "ast_hash": "92eea3384ee9f7085c3ad2299c1924de",
     "semantic_hash": ""
   },
@@ -150,8 +150,8 @@
     "semantic_hash": "e7117f6bdbc40705c2051fd94f691bb5"
   },
   "lib/screens/profile/card_screen.dart": {
-    "mtime": 1798019824.0895333,
-    "seen": 1798019840.650367,
+    "mtime": 1798104641.768141,
+    "seen": 1798169766.4731252,
     "ast_hash": "2dd5edf7881d0d0eda3c4359392eb6a7",
     "semantic_hash": ""
   },
@@ -168,20 +168,20 @@
     "semantic_hash": "81e9ab677c9692aaadc414e09ac02c65"
   },
   "lib/screens/profile/setting_screen.dart": {
-    "mtime": 1798103672.3171628,
-    "seen": 1798103719.2808094,
+    "mtime": 1798104641.7751682,
+    "seen": 1798169766.4731252,
     "ast_hash": "c5e0ca60f76b0bc7134c01aaae183311",
     "semantic_hash": ""
   },
   "lib/screens/roots/confirm_phone_login.dart": {
-    "mtime": 1798103672.3151567,
-    "seen": 1798103719.2808094,
+    "mtime": 1798104641.781179,
+    "seen": 1798169766.4731252,
     "ast_hash": "09a1f1bfb130873774a20d7420259da7",
     "semantic_hash": ""
   },
   "lib/screens/roots/login_screen.dart": {
-    "mtime": 1798103672.3161633,
-    "seen": 1798103719.2808094,
+    "mtime": 1798104641.7892237,
+    "seen": 1798169766.4731252,
     "ast_hash": "f0a755b3a5a4523aca77356ba84332f8",
     "semantic_hash": ""
   },
@@ -192,10 +192,10 @@
     "semantic_hash": "15e2363d39f0b402cf713115ad23d240"
   },
   "lib/screens/roots/splash_screen.dart": {
-    "mtime": 1794468482.7634103,
-    "seen": 1798017366.102492,
-    "ast_hash": "21701a5da105282eba908cd110029299",
-    "semantic_hash": "21701a5da105282eba908cd110029299"
+    "mtime": 1798169774.8963685,
+    "seen": 1798170483.6425898,
+    "ast_hash": "8c9a021dd4a896e644a0e363fe2569c0",
+    "semantic_hash": ""
   },
   "lib/screens/ticket/detail_ticket_screen.dart": {
     "mtime": 1794468482.7645986,
@@ -204,8 +204,8 @@
     "semantic_hash": "b47185012cd21e3b4855d2f4c4dbe468"
   },
   "lib/screens/ticket/ticket_list_screen.dart": {
-    "mtime": 1798019824.0450106,
-    "seen": 1798019840.650367,
+    "mtime": 1798104641.790224,
+    "seen": 1798169766.4731252,
     "ast_hash": "7d3eba70cfa40d9c2ebf9e12400c65e0",
     "semantic_hash": ""
   },
@@ -228,8 +228,8 @@
     "semantic_hash": "5a07e113b153a3ebd3627ab804dba8c6"
   },
   "lib/screens/widgets/ticket_buy_dialog.dart": {
-    "mtime": 1798103672.3171628,
-    "seen": 1798103719.2808094,
+    "mtime": 1798104641.7972772,
+    "seen": 1798169766.4731252,
     "ast_hash": "7384bbf68941c696b406af7e2382a487",
     "semantic_hash": ""
   },
@@ -276,21 +276,21 @@
     "semantic_hash": "b4e8e8befef21a01e4babd8631b8b720"
   },
   "lib/utils/global.dart": {
-    "mtime": 1795144931.8204052,
-    "seen": 1798017366.102492,
+    "mtime": 1798104641.80479,
+    "seen": 1798169766.4731252,
     "ast_hash": "1257a8b1c19e1ca6b84d0120fc271edd",
     "semantic_hash": "1257a8b1c19e1ca6b84d0120fc271edd"
   },
   "lib/utils/http_service.dart": {
-    "mtime": 1798019266.3648603,
-    "seen": 1798019328.0179615,
+    "mtime": 1798104641.8052988,
+    "seen": 1798169766.4731252,
     "ast_hash": "8cef57c82d33185c432df1874c6ba594",
     "semantic_hash": ""
   },
   "lib/utils/image_utils.dart": {
-    "mtime": 1798019287.6716866,
-    "seen": 1798019328.0179615,
-    "ast_hash": "ffa928dcc4743ed1308d7f7b63118e0c",
+    "mtime": 1798170463.528923,
+    "seen": 1798170483.6425898,
+    "ast_hash": "7c483dec5e54cd8b9ae3502c4a0ff57d",
     "semantic_hash": ""
   },
   "lib/utils/map_helper.dart": {
@@ -318,15 +318,15 @@
     "semantic_hash": "50cf9a456de06e055ac29715f7f48ab2"
   },
   "pubspec.yaml": {
-    "mtime": 1796785270.1881788,
-    "seen": 1798017366.102492,
-    "ast_hash": "18a617413e2f47958d2de1afc1286c28",
-    "semantic_hash": "18a617413e2f47958d2de1afc1286c28"
+    "mtime": 1798104641.8129156,
+    "seen": 1798169766.4731252,
+    "ast_hash": "e65d96917155f999256c9f8bc200ded6",
+    "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1798018777.5715039,
-    "seen": 1798019328.0179615,
-    "ast_hash": "e13ccbc585f5d9965011ad0e3dece40f",
+    "mtime": 1798104641.6237397,
+    "seen": 1798169766.4731252,
+    "ast_hash": "25f91a1cd929d88151e075ac136a139c",
     "semantic_hash": ""
   },
   "README.md": {
@@ -507,6 +507,36 @@
     "mtime": 1786044392.0,
     "seen": 1798019328.0179615,
     "ast_hash": "b618e0021519f072a184a99dc1add805",
+    "semantic_hash": ""
+  },
+  "lib/screens/widgets/bus_loading.dart": {
+    "mtime": 1798169727.456144,
+    "seen": 1798169766.4731252,
+    "ast_hash": "ef6e43c8b67ce6e9549d31a99f4ca52b",
+    "semantic_hash": ""
+  },
+  "test/bus_loading_test.dart": {
+    "mtime": 1798169711.2707918,
+    "seen": 1798169766.4731252,
+    "ast_hash": "0d4d4c36a3f33a8b766dcef79e04a810",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-25-splash-bus-loading.md": {
+    "mtime": 1798169711.2418256,
+    "seen": 1798169766.4731252,
+    "ast_hash": "ceae055a7b091faf25abb53267babafb",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-12-25-splash-bus-loading-design.md": {
+    "mtime": 1798169657.4596303,
+    "seen": 1798169766.4731252,
+    "ast_hash": "960ee099bb08d5b01fa1648db24a551c",
+    "semantic_hash": ""
+  },
+  "test/place_marker_test.dart": {
+    "mtime": 1798170422.9975562,
+    "seen": 1798170483.6425898,
+    "ast_hash": "a7890cb11de0d6cf2010e30f38777d55",
     "semantic_hash": ""
   }
 }

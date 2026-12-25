@@ -14,6 +14,7 @@ import '../../service/admin_service.dart';
 import '../../utils/fields.dart';
 import '../../utils/global.dart';
 import '../../utils/string_utils.dart';
+import '../widgets/bus_loading.dart';
 import 'main_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -28,12 +29,15 @@ class _SplashScreenState extends State<SplashScreen> {
   final Connectivity _connectivity = Connectivity();
   StreamSubscription<List<ConnectivityResult>>? _connSub;
 
+  late final Future<void> _minDisplay;
+
   bool hasError = false;
   bool isRetry = false;
 
   @override
   void initState() {
     super.initState();
+    _minDisplay = Future.delayed(const Duration(seconds: 2));
     initPlatformState();
     startApp();
   }
@@ -128,7 +132,9 @@ class _SplashScreenState extends State<SplashScreen> {
     };
   }
 
-  void pushToMainScreen() {
+  Future<void> pushToMainScreen() async {
+    await _minDisplay;
+    if (!mounted) return;
     Navigator.of(
       context,
     ).pushReplacement(MaterialPageRoute(builder: (context) => MainScreen()));
@@ -163,12 +169,9 @@ class _SplashScreenState extends State<SplashScreen> {
 
     final accountID = await readData(F_ACCOUNT_ID);
     if (nvl(accountID).isEmpty) {
-      await Future.delayed(const Duration(seconds: 2));
-      if (mounted) {
-        isRetry = false;
-        pushToMainScreen();
-        return;
-      }
+      isRetry = false;
+      await pushToMainScreen();
+      return;
     }
 
     try {
@@ -240,7 +243,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       style: TextStyle(fontSize: 15, color: Colors.black87),
                     ),
                   )
-                : CircularProgressIndicator(color: secondaryColor),
+                : const BusLoading(),
           ],
         ),
       ),

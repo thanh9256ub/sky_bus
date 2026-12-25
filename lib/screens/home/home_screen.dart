@@ -12,6 +12,7 @@ import '../../utils/fields.dart';
 import '../../utils/global.dart';
 import '../../utils/image_utils.dart';
 import '../../utils/map_helper.dart';
+import '../../utils/place_marker_selector.dart';
 import '../../utils/sky_map_provider.dart';
 import '../../utils/string_utils.dart';
 import '../widgets/ticket_buy_dialog.dart';
@@ -48,6 +49,7 @@ class _HomeScreenState extends State<HomeScreen>
   Timer? moveDebounce;
 
   Set<Marker> placeMarkers = {};
+  int _placeMarkersGeneration = 0;
   Set<Marker> vehicleMarkers = {};
 
   Set<Marker> get _allMarkers => {...placeMarkers, ...vehicleMarkers};
@@ -440,70 +442,63 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   Future<void> rebuildPlaceMarkers() async {
-    List<BusLine> linesToShow = selectedBusLine != null
-        ? [selectedBusLine!]
-        : busLines;
+    // Chưa có bản đồ: setMapController sẽ gọi lại khi sẵn sàng.
+    final GoogleMapController? controller = mapController;
+    if (controller == null) return;
 
-    List<({BusLine line, Place place})> candidates = [
-      for (final line in linesToShow)
-        for (final place in line.placeMarks) (line: line, place: place),
-    ];
+    // Hàm này có thể chạy chồng nhau; chỉ lần gọi mới nhất được cập nhật bản đồ.
+    final int generation = ++_placeMarkersGeneration;
+    bool isOutdated() => !mounted || generation != _placeMarkersGeneration;
 
-    if (candidates.isEmpty) {
-      if (!mounted) return;
-      setState(() => placeMarkers = {});
-      return;
-    }
+    final LatLngBounds visibleRegion = await controller.getVisibleRegion();
+    if (isOutdated()) return;
 
-    candidates.sort((a, b) {
-      final aSelected = selectedPlaceIds.contains(a.place.placeID);
-      final bSelected = selectedPlaceIds.contains(b.place.placeID);
-      if (aSelected == bSelected) return 0;
-      return aSelected ? -1 : 1;
-    });
+    final BusLine? selectedLine = selectedBusLine;
+    final List<PlaceMarkerItem> items = selectPlaceMarkers(
+      lines: selectedLine != null ? [selectedLine] : busLines,
+      visibleRegion: visibleRegion,
+      selectedPlaceIds: selectedPlaceIds,
+      labelsEnabled: selectedLine != null || currentZoom >= 15,
+    );
 
     final Set<Marker> markers = {};
-
-    for (final candidate in candidates) {
-      final BusLine line = candidate.line;
-      final place = candidate.place;
-      final bool selected = selectedPlaceIds.contains(place.placeID);
-      final Color lineColor = Color(line.color.toUnsigned(32));
-
-      final bool showLabel = selectedBusLine != null || currentZoom >= 15;
-
-      final CachedPlaceIcon placeIcon = await PlaceIconCache.instance.getIcon(
-        lineColor: lineColor,
-        selected: selected,
-        description: place.description,
-        showLabel: showLabel,
-      );
-      final String markerKey =
-          'place_${line.lineID}_${place.placeID}_${showLabel}_$selected';
-      markers.add(
-        Marker(
-          markerId: MarkerId(markerKey),
-          position: LatLng(place.y, place.x),
-          icon: placeIcon.descriptor,
-          anchor: placeIcon.anchor,
-          onTap: () {
-            if (selectedBusLine != line) {
-              selectLine(line, focusPoint: LatLng(place.y, place.x));
-              return;
-            }
-            togglePlace(place.placeID);
-            mapController?.animateCamera(
-              CameraUpdate.newLatLng(LatLng(place.y, place.x)),
-            );
-          },
-        ),
-      );
+    for (final item in items) {
+      markers.add(await _buildPlaceMarker(item));
+      if (isOutdated()) return;
     }
 
-    if (!mounted) return;
-    setState(() {
-      placeMarkers = markers;
-    });
+    setState(() => placeMarkers = markers);
+  }
+
+  Future<Marker> _buildPlaceMarker(PlaceMarkerItem item) async {
+    final BusLine line = item.line;
+    final Place place = item.place;
+    final CachedPlaceIcon icon = await PlaceIconCache.instance.getIcon(
+      lineColor: Color(line.color.toUnsigned(32)),
+      selected: item.selected,
+      description: place.description,
+      showLabel: item.showLabel,
+    );
+    return Marker(
+      markerId: MarkerId(
+        'place_${line.lineID}_${place.placeID}_${item.showLabel}_${item.selected}',
+      ),
+      position: LatLng(place.y, place.x),
+      icon: icon.descriptor,
+      anchor: icon.anchor,
+      onTap: () => _onPlaceTap(line, place),
+    );
+  }
+
+  /// Chạm điểm của tuyến khác thì chọn tuyến đó, ngược lại chọn/bỏ chọn điểm.
+  void _onPlaceTap(BusLine line, Place place) {
+    final LatLng position = LatLng(place.y, place.x);
+    if (selectedBusLine != line) {
+      selectLine(line, focusPoint: position);
+      return;
+    }
+    togglePlace(place.placeID);
+    mapController?.animateCamera(CameraUpdate.newLatLng(position));
   }
 
   Set<Polyline> get _polylines {

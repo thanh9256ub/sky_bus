@@ -1,18 +1,18 @@
 # Graph Report - skysoft_bus  (2026-12-25)
 
 ## Corpus Check
-- 61 files · ~25,607 words
+- 59 files · ~25,593 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 35 file(s) not represented in the graph (top: .xml 7, (none) 5, .plist 5)
-- WARNING: 35 of 125 files seen (28%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 35 of 123 files seen (28%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 1523 nodes · 1765 edges · 59 communities (52 shown, 7 thin omitted)
+- 1534 nodes · 1784 edges · 53 communities (46 shown, 7 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 8 edges (avg confidence: 0.86)
 - Token cost: 93,660 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c1790621`
+- Built from commit: `6cb08722`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -38,10 +38,10 @@
 - Bus Card Screen
 - Phone OTP Activation
 - HTTP & Map Service
-- ticket_payment_screen.dart
+- setting_screen.dart
 - Vehicle GPS Model
-- Settings Screen
-- _HomeScreenState
+- main_screen.dart
+- ticket_list_screen.dart
 - Bus Line List Screen
 - bus_loading.dart
 - Bus API Service
@@ -54,24 +54,18 @@
 - State
 - Admin Auth Service
 - Graphify Workflow Docs
-- package:material_ui/material_ui.dart
+- _HomeScreenState
 - sky_map_provider.dart
-- Màn splash: xe buýt chạy và chấm loading
-- App Entry Point
-- Review Focus
+- place_marker_selector.dart
+- package:material_ui/material_ui.dart
+- place_marker_selector_test.dart
 - Action Result Model
 - page_router.dart
 - Brand Logos
 - Number Formatting
-- infomation_user_screen.dart
 - Map Type Icons
 - Double Formatting
 - README
-- tab_item.dart
-- ../../utils/global.dart
-- loading_screen.dart
-- StatelessWidget
-- layer_map_dialog.dart
 
 ## God Nodes (most connected - your core abstractions)
 1. `dependencies` - 25 edges
@@ -80,10 +74,10 @@
 4. `Graph-first codebase exploration rules` - 6 edges
 5. `MainActivity` - 5 edges
 6. `AppDelegate` - 5 edges
-7. `BusLine` - 4 edges
+7. `BusLine` - 5 edges
 8. `_BusLoadingState` - 4 edges
-9. `SplashScreen` - 3 edges
-10. `_SplashScreenState` - 3 edges
+9. `HomeScreen` - 3 edges
+10. `RunnerTests` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Skysoft Diamond Icon (32x32)` --semantically_similar_to--> `Skysoft Technologies Company Logo (h80)`  [INFERRED] [semantically similar]
@@ -103,7 +97,7 @@
 ## Hyperedges (group relationships)
 - **Brand logo assets (Skysoft & SkyBus)** — assets_images_logo_32x32_image, assets_images_logo_skybus_image, assets_images_skysoft_logo_ok_h80_image [INFERRED 0.85]
 
-## Communities (59 total, 7 thin omitted)
+## Communities (53 total, 7 thin omitted)
 
 ### Community 0 - "API Field Name Constants"
 Cohesion: 0.01
@@ -123,15 +117,15 @@ Nodes (86): amount, avatar, avatarDate, avatarMd5, balanceAmount, busLines, card
 
 ### Community 4 - "Home Map Screen"
 Cohesion: 0.03
-Nodes (51): addTileOverlay, _allMarkers, build, buildListItem, busLines, clearSelectedBusLine, createState, currentLocation (+43 more)
+Nodes (54): addTileOverlay, _allMarkers, build, buildListItem, _buildPlaceMarker, busLines, clearSelectedBusLine, createState (+46 more)
 
 ### Community 5 - "String & QR Utilities"
 Cohesion: 0.04
 Nodes (46): 0, amountQRString, bankAccountBuilder, builder, bytes, CHARFORM_NOHORN, CHARFORM_UNICODE, convert (+38 more)
 
 ### Community 6 - "splash_screen.dart"
-Cohesion: 0.05
-Nodes (34): build, changePage, connection, _connectivity, _connectivitySub, createState, dispose, handleConnect (+26 more)
+Cohesion: 0.08
+Nodes (20): build, _connectivity, _connSub, createState, deviceInfoPlugin, dispose, _handleConnectionError, hasError (+12 more)
 
 ### Community 7 - "Pubspec Dependencies"
 Cohesion: 0.05
@@ -142,8 +136,8 @@ Cohesion: 0.06
 Nodes (30): accountID, bankAccountNo, bankID, createDate, customerID, fromJson, fromPlaceID, fromPlaceName (+22 more)
 
 ### Community 9 - "Ticket Detail & Payment"
-Cohesion: 0.09
-Nodes (19): build, createState, DetailTicketScreen, _DetailTicketScreenState, dispose, getNewStateTicket, initState, paymentQR (+11 more)
+Cohesion: 0.07
+Nodes (23): Ticket, build, createState, pushToHomeScreen, screenshotController, ticket, build, createState (+15 more)
 
 ### Community 10 - "Place Model"
 Cohesion: 0.07
@@ -163,51 +157,55 @@ Nodes (19): LoginRequest, SignupRequest, baseUrl, downloadQrCode, LIGHT_GREY, lo
 
 ### Community 14 - "Ticket Purchase Dialog"
 Cohesion: 0.09
-Nodes (22): Matrix, Place, TicketAddRequest, addNewTicket, build, confirmBtn, createState, dispose (+14 more)
+Nodes (20): Matrix, Place, TicketAddRequest, addNewTicket, build, confirmBtn, createState, dispose (+12 more)
 
 ### Community 15 - "iOS Runner (Swift)"
 Cohesion: 0.10
 Nodes (8): FirebaseCore, Flutter, GoogleMaps, AppDelegate, SceneDelegate, RunnerTests, UIKit, XCTest
 
 ### Community 16 - "Profile & Navigation"
-Cohesion: 0.05
-Nodes (28): openBusLineListScreen, build, createState, isLoggedIn, profileFeature, ProfileScreen, _ProfileScreenState, pushToAppInfoScreen (+20 more)
+Cohesion: 0.11
+Nodes (12): openBusLineListScreen, build, createState, isLoggedIn, profileFeature, ProfileScreen, _ProfileScreenState, pushToAppInfoScreen (+4 more)
 
 ### Community 17 - "Login Screen"
-Cohesion: 0.11
-Nodes (12): build, _buildSubmitButton, createState, _fieldDecoration, formLogin, isLoading, _key, processLoginResult (+4 more)
+Cohesion: 0.10
+Nodes (14): build, _buildSubmitButton, createState, _fieldDecoration, formLogin, isLoading, _key, LoginScreen (+6 more)
 
 ### Community 18 - "Bus Card Screen"
-Cohesion: 0.10
-Nodes (17): BusCard, build, buildCardInfoSection, buildTicketCard, busCard, cardNo, cardNoController, CardScreen (+9 more)
+Cohesion: 0.11
+Nodes (15): BusCard, build, buildCardInfoSection, buildTicketCard, busCard, cardNo, cardNoController, copyCardNo (+7 more)
 
 ### Community 19 - "Phone OTP Activation"
-Cohesion: 0.11
-Nodes (15): ActiveRequest, activatePassenger, build, createState, defaultPinTheme, focusedPinTheme, initState, isLoading (+7 more)
+Cohesion: 0.10
+Nodes (17): ActiveRequest, activatePassenger, build, ConfirmPhoneLogin, _ConfirmPhoneLoginState, createState, defaultPinTheme, focusedPinTheme (+9 more)
 
 ### Community 20 - "HTTP & Map Service"
 Cohesion: 0.12
 Nodes (10): clearSession, cookies, _decoder, _encoder, _generateCookieHeader, headers, HttpService, post (+2 more)
 
-### Community 21 - "ticket_payment_screen.dart"
-Cohesion: 0.17
-Nodes (8): Ticket, build, createState, pushToHomeScreen, screenshotController, ticket, TicketPaymentScreen, _TicketPaymentScreenState
+### Community 21 - "setting_screen.dart"
+Cohesion: 0.14
+Nodes (11): build, createState, darkModeEnabled, logout, notificationsEnabled, sectionTitle, settingsGroup, SettingsScreen (+3 more)
 
 ### Community 22 - "Vehicle GPS Model"
 Cohesion: 0.11
 Nodes (16): currentSpeed, customerID, direction, engineState, fromJson, gpsDate, gpsState, phoneNo (+8 more)
 
-### Community 23 - "Settings Screen"
-Cohesion: 0.14
-Nodes (9): build, createState, darkModeEnabled, logout, notificationsEnabled, sectionTitle, settingsGroup, settingsSwitchTile (+1 more)
+### Community 23 - "main_screen.dart"
+Cohesion: 0.10
+Nodes (14): build, changePage, connection, _connectivity, _connectivitySub, createState, dispose, handleConnect (+6 more)
+
+### Community 24 - "ticket_list_screen.dart"
+Cohesion: 0.12
+Nodes (14): build, createState, dispose, filteredTickets, getListTicket, initState, isLoading, listTickets (+6 more)
 
 ### Community 25 - "Bus Line List Screen"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (13): BusLine, build, BusLineListScreen, _BusLineListScreenState, busLines, createState, dispose, filteredBusLines (+5 more)
 
 ### Community 26 - "bus_loading.dart"
 Cohesion: 0.08
-Nodes (19): _bodyHeight, build, _busDark, _busLight, _BusPainter, _busWidth, _controller, createState (+11 more)
+Nodes (21): _bodyHeight, build, _busDark, _busLight, BusLoading, _BusLoadingState, _BusPainter, _busWidth (+13 more)
 
 ### Community 27 - "Bus API Service"
 Cohesion: 0.17
@@ -230,12 +228,12 @@ Cohesion: 0.22
 Nodes (8): analyzer, errors, exclude, constant_identifier_names, non_constant_identifier_names, include, linter, rules
 
 ### Community 33 - "app_info_screen.dart"
-Cohesion: 0.14
-Nodes (9): build, color, _fanpageUrl, icon, label, onTap, _openEmail, _openFanpage (+1 more)
+Cohesion: 0.05
+Nodes (30): MyApp, MapLayerType, icon, label, module, page, TabItem, AppInfoScreen (+22 more)
 
 ### Community 34 - "State"
-Cohesion: 0.24
-Nodes (8): SettingsScreen, _SettingsScreenState, ConfirmPhoneLogin, _ConfirmPhoneLoginState, LoginScreen, _LoginScreenState, BusLoading, _BusLoadingState
+Cohesion: 0.23
+Nodes (10): TicketPaymentScreen, _TicketPaymentScreenState, CardScreen, _CardScreenState, DetailTicketScreen, _DetailTicketScreenState, TicketListScreen, _TicketListScreenState (+2 more)
 
 ### Community 35 - "Admin Auth Service"
 Cohesion: 0.25
@@ -245,25 +243,21 @@ Nodes (5): activatePassenger, AdminService, login, reactivePassenger, signup
 Cohesion: 0.38
 Nodes (6): graphify-out/graph.json, graphify-out/GRAPH_REPORT.md, graphify (knowledge graph tooling), graphify CLI lookup commands (def, callers, callees, chain, importers, tests, outline, query, path, explain, section), graphify update . (AST-only incremental update), graphify-out/wiki/index.md
 
-### Community 37 - "package:material_ui/material_ui.dart"
-Cohesion: 0.15
-Nodes (7): build, TicketDivider, host, main, bitmap, icon, main
-
 ### Community 38 - "sky_map_provider.dart"
-Cohesion: 0.29
-Nodes (3): baseUrl, getTile, SkyMapTileProvider
+Cohesion: 0.18
+Nodes (5): getAddress, MapService, baseUrl, getTile, SkyMapTileProvider
 
-### Community 39 - "Màn splash: xe buýt chạy và chấm loading"
-Cohesion: 0.29
-Nodes (6): Các cách đã cân nhắc, Màn splash: xe buýt chạy và chấm loading, Mục đích, Ngoài phạm vi, Thiết kế, Để người làm quyết định
+### Community 39 - "place_marker_selector.dart"
+Cohesion: 0.08
+Nodes (20): area, center, _centerOf, dLat, dLng, _expand, items, kMaxPlaceLabels (+12 more)
 
-### Community 40 - "App Entry Point"
-Cohesion: 0.29
-Nodes (3): build, initializeApp, main
+### Community 40 - "package:material_ui/material_ui.dart"
+Cohesion: 0.12
+Nodes (9): build, initializeApp, main, build, infoTile, name, phoneNumber, build (+1 more)
 
-### Community 41 - "Review Focus"
-Cohesion: 0.33
-Nodes (5): Global Constraints, Review Focus, Splash Bus Loading Implementation Plan, Task 1: Widget `BusLoading`, Task 2: Gắn vào `SplashScreen`
+### Community 41 - "place_marker_selector_test.dart"
+Cohesion: 0.22
+Nodes (4): _line, main, region, select
 
 ### Community 42 - "Action Result Model"
 Cohesion: 0.33
@@ -277,10 +271,6 @@ Nodes (5): Skysoft Diamond Icon (32x32), SkyBus App Logo (map pin + bus wordmark
 Cohesion: 0.40
 Nodes (4): TextTimeOnInt, Format, FormatCurrency, FormatThousand
 
-### Community 46 - "infomation_user_screen.dart"
-Cohesion: 0.29
-Nodes (5): build, InformationUserScreen, infoTile, name, phoneNumber
-
 ### Community 47 - "Map Type Icons"
 Cohesion: 0.50
 Nodes (4): Default (Road) Map Type Icon, Normal/Road Map Layer, Hybrid/Satellite Map Layer, Hybrid (Satellite) Map Type Icon
@@ -293,45 +283,25 @@ Nodes (3): DoubleExtension, FormatDistance, FormatDouble
 Cohesion: 0.67
 Nodes (3): Flutter online documentation (docs.flutter.dev), Getting Started, skysoft_bus Flutter project
 
-### Community 54 - "tab_item.dart"
-Cohesion: 0.29
-Nodes (5): icon, label, module, page, TabItem
-
-### Community 55 - "../../utils/global.dart"
-Cohesion: 0.29
-Nodes (3): build, getAddress, MapService
-
-### Community 56 - "loading_screen.dart"
-Cohesion: 0.29
-Nodes (5): build, child, loadingWidget, textLoad, visible
-
-### Community 57 - "StatelessWidget"
-Cohesion: 0.33
-Nodes (5): MyApp, AppInfoScreen, _ContactTile, HeaderWidget, LoadingOverlay
-
-### Community 58 - "layer_map_dialog.dart"
-Cohesion: 0.33
-Nodes (4): MapLayerType, build, currentLayer, LayerMapDialog
-
 ## Knowledge Gaps
-- **1113 isolated node(s):** `deviceInfoPlugin`, `_connectivity`, `_connSub`, `_minDisplay`, `hasError` (+1108 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1271 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1135 isolated node(s):** `wantKeepAlive`, `skyMapTileProvider`, `_maptype`, `currentLocation`, `currentZoom` (+1130 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1285 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BusLine` connect `Bus Line List Screen` to `Bus Line & Card Models`, `Home Map Screen`, `Ticket Purchase Dialog`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
-- **What connects `deviceInfoPlugin`, `_connectivity`, `_connSub` to the rest of the system?**
-  _1113 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `BusLine` connect `Bus Line List Screen` to `Bus Line & Card Models`, `Home Map Screen`, `Ticket Purchase Dialog`, `place_marker_selector.dart`?**
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **What connects `wantKeepAlive`, `skyMapTileProvider`, `_maptype` to the rest of the system?**
+  _1135 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `API Field Name Constants` be split into smaller, more focused modules?**
   _Cohesion score 0.007017543859649123 - nodes in this community are weakly interconnected._
-- **Why does `TextTimeOnInt` connect `Number Formatting` to `Date Utilities`?**
+- **Why does `Place` connect `Ticket Purchase Dialog` to `Bus Line & Card Models`, `place_marker_selector.dart`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Should `Permission & Feature Constants` be split into smaller, more focused modules?**
   _Cohesion score 0.00966183574879227 - nodes in this community are weakly interconnected._
 - **Why does `BusCard` connect `Bus Card Screen` to `Bus Line & Card Models`?**
-  _High betweenness centrality (0.002) - this node is a cross-community bridge._
+  _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **Should `Map Marker Image Rendering` be split into smaller, more focused modules?**
   _Cohesion score 0.021505376344086023 - nodes in this community are weakly interconnected._

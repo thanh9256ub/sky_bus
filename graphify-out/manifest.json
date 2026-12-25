@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "lib/screens/home/home_screen.dart": {
-    "mtime": 1798104641.7671373,
-    "seen": 1798169766.4731252,
-    "ast_hash": "92eea3384ee9f7085c3ad2299c1924de",
+    "mtime": 1798174004.1375134,
+    "seen": 1798174008.222897,
+    "ast_hash": "8cc311edb766cfe04c349332a3a8f046",
     "semantic_hash": ""
   },
   "lib/screens/home/ticket_payment_screen.dart": {
@@ -192,9 +192,9 @@
     "semantic_hash": "15e2363d39f0b402cf713115ad23d240"
   },
   "lib/screens/roots/splash_screen.dart": {
-    "mtime": 1798169774.8963685,
-    "seen": 1798170483.6425898,
-    "ast_hash": "8c9a021dd4a896e644a0e363fe2569c0",
+    "mtime": 1798170650.281065,
+    "seen": 1798173815.8305583,
+    "ast_hash": "c783250f629c24c5fb1ee624a7a78c4d",
     "semantic_hash": ""
   },
   "lib/screens/ticket/detail_ticket_screen.dart": {
@@ -276,8 +276,8 @@
     "semantic_hash": "b4e8e8befef21a01e4babd8631b8b720"
   },
   "lib/utils/global.dart": {
-    "mtime": 1798104641.80479,
-    "seen": 1798169766.4731252,
+    "mtime": 1798171914.8165212,
+    "seen": 1798173815.8305583,
     "ast_hash": "1257a8b1c19e1ca6b84d0120fc271edd",
     "semantic_hash": "1257a8b1c19e1ca6b84d0120fc271edd"
   },
@@ -515,28 +515,16 @@
     "ast_hash": "ef6e43c8b67ce6e9549d31a99f4ca52b",
     "semantic_hash": ""
   },
-  "test/bus_loading_test.dart": {
-    "mtime": 1798169711.2707918,
-    "seen": 1798169766.4731252,
-    "ast_hash": "0d4d4c36a3f33a8b766dcef79e04a810",
+  "lib/utils/place_marker_selector.dart": {
+    "mtime": 1798174003.9662466,
+    "seen": 1798174008.222897,
+    "ast_hash": "fabd90c9a2f8f9a2f702c3cd7c7870cf",
     "semantic_hash": ""
   },
-  "docs/superpowers/plans/2026-12-25-splash-bus-loading.md": {
-    "mtime": 1798169711.2418256,
-    "seen": 1798169766.4731252,
-    "ast_hash": "ceae055a7b091faf25abb53267babafb",
-    "semantic_hash": ""
-  },
-  "docs/superpowers/specs/2026-12-25-splash-bus-loading-design.md": {
-    "mtime": 1798169657.4596303,
-    "seen": 1798169766.4731252,
-    "ast_hash": "960ee099bb08d5b01fa1648db24a551c",
-    "semantic_hash": ""
-  },
-  "test/place_marker_test.dart": {
-    "mtime": 1798170422.9975562,
-    "seen": 1798170483.6425898,
-    "ast_hash": "a7890cb11de0d6cf2010e30f38777d55",
+  "test/place_marker_selector_test.dart": {
+    "mtime": 1798173845.379308,
+    "seen": 1798173848.0202718,
+    "ast_hash": "4f92871ecc1525c7a2b75803d7813644",
     "semantic_hash": ""
   }
 }

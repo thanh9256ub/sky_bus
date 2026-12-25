@@ -1,19 +1,15 @@
 {
   "6": "splash_screen.dart",
-  "21": "ticket_payment_screen.dart",
-  "24": "_HomeScreenState",
+  "21": "setting_screen.dart",
+  "23": "main_screen.dart",
+  "24": "ticket_list_screen.dart",
   "26": "bus_loading.dart",
   "33": "app_info_screen.dart",
   "34": "State",
-  "37": "package:material_ui/material_ui.dart",
+  "37": "_HomeScreenState",
   "38": "sky_map_provider.dart",
-  "39": "Màn splash: xe buýt chạy và chấm loading",
-  "41": "Review Focus",
-  "43": "page_router.dart",
-  "46": "infomation_user_screen.dart",
-  "54": "tab_item.dart",
-  "55": "../../utils/global.dart",
-  "56": "loading_screen.dart",
-  "57": "StatelessWidget",
-  "58": "layer_map_dialog.dart"
+  "39": "place_marker_selector.dart",
+  "40": "package:material_ui/material_ui.dart",
+  "41": "place_marker_selector_test.dart",
+  "43": "page_router.dart"
 }
